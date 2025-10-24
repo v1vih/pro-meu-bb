@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Meu Amor Lun 💖</title>
+  <style>
+    /* ===== RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', cursive, sans-serif;
+      background: linear-gradient(to bottom, #f36fa6, #9cbfee);
+      color: #020000;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* ===== Header e títulos ===== */
+    header, h1, h2 {
+      margin: 20px 0;
+    }
+
+    #mensagem {
+      font-size:2.5em;
+      color:#ff3366;
+      text-shadow: 0 0 10px #ff3366, 0 0 20px #ff66a3;
+      animation: piscar 1s infinite alternate;
+    }
+    @keyframes piscar {
+      from { text-shadow: 0 0 5px #ff3366, 0 0 10px #ff66a3; }
+      to { text-shadow: 0 0 20px #ff3366, 0 0 40px #ff66a3; }
+    }
+
+    #fade {
+      font-size:3em;
+      color:#ff3366;
+      opacity:0;
+      animation: aparecerSumir 3s infinite;
+    }
+    @keyframes aparecerSumir {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+  /* ===== Botão ===== */
+button {
+  padding: 1em 2em;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #ff3366;
+  color: white;
+  transition: background 0.3s, transform 0.2s;
+  margin: 20px 0;
+}
+button:hover {
+  background: #ff66a3;
+  transform: scale(1.1);
+}
+
+/* ===== Modo Noturno ===== */
+body.dark {
+  background-color: #8e6fd6;
+  color: #fff;
+}
+
+body.dark button {
+  background-color: #4a4b72;
+  color: #fff;
+}
+
+body.dark button:hover {
+  background-color: #666;
+}
+body.dark section {
+  background-color: #181635; /* escurece cada seção */
+  color: #fff;
+}
+
+
+    /* ===== Typewriter ===== */
+    .typewriter {
+      font-size: 1.5em;
+      min-height: 50px;
+      white-space: pre-wrap;
+      margin: 20px 0;
+    }
+
+    /* ===== Galeria ===== */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* ===== Mini-jogo ===== */
+    #game-area {
+      position: relative;
+      height: 300px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .click-heart {
+      position: absolute;
+      font-size: 2em;
+      cursor: pointer;
+      animation: fall 4s linear forwards;
+    }
+    @keyframes fall {
+      from { top: -30px; }
+      to { top: 100%; opacity: 0; }
+    }
+
+    /* ===== Hover heart ===== */
+    .coracaoHover {
+      font-size:3em;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .coracaoHover:hover {
+      transform: scale(1.5);
+    }
+
+    /* ===== Hearts floating ===== */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      color: #ff2e63;
+      animation: floatUp 5s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
+    }
+
+    /* ===== Mouse light effect ===== */
+    #light {
+      position: fixed;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 80%);
+    }
+
+    /* ===== Responsividade ===== */
+    @media (max-width: 600px) {
+      header { font-size: clamp(1.5em, 8vw, 2em); }
+      .btn { width: 80%; font-size: 1.2em; padding: 15px 0; }
+      #game-area { height: 200px; }
+      canvas { width: 100% !important; height: 100% !important; }
+    }
+
+  </style>
+<h1 id="mensagem">Lun, você ilumina minha vida 💖</h1>
+
+<style>
+#mensagem {
+  font-size:2.5em;
+  color:#c2264d;
+  text-shadow: 0 0 10px #ff3366, 0 0 20px #ff66a3;
+  animation: piscar 1s infinite alternate;
+}
+
+@keyframes piscar {
+  from { text-shadow: 0 0 5px #ff3366, 0 0 10px #faa0c4; }
+  to { text-shadow: 0 0 20px #ff3366, 0 0 40px #ff66a3; }
+}
+</style>
+
+</head>
+<body>
+
+  <!-- ===== Cabeçalho ===== -->
+  <header>
+    💖 Para Meu Amor  💖
+  </header>
+
+  <!-- ===== Carta com efeito digitado ===== -->
+  <section>
+    <h2>Minha carta para você</h2>
+    <p class="typewriter" id="typewriter"></p>
+  
+  </section>
+  
+  <section>
+  <h2>Mensagem do dia 💌</h2>
+  <p id="loveQuote"></p>
+</section>
+
+<button class="btn" onclick="toggleTheme()">🌙 Modo Noturno</button>
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+
+  <!-- ===== Música de fundo ===== -->
+ <section>
+  <h2>Nossa trilha sonora 🎶</h2>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/kszkoFI84JU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</section>
+  <!-- ===== Galeria ===== -->
+  <section>
+    <h2>Nossas memórias 📸</h2>
+  
+  <div class="gallery">
+    <img src="foto1.jpeg" alt="Foto 1">
+    <img src="foto2.jpeg" alt="Foto 2">
+    <img src="foto3.jpeg" alt="Foto 3">
+  </section>
+
+  <!-- ===== Mini-jogo ===== -->
+  <section>
+    <h2>Jogo do Amor ❤️ Clique nos corações!</h2>
+    <p>Pontos: <span id="score">0</span></p>
+    <div id="game-area"></div>
+  </section>
+
+  <!-- ===== Surpresa ===== -->
+  <section>
+    <h2>Um presente escondido 🎁</h2>
+    <button class="btn" onclick="showSurprise()">Revelar Surpresa</button>
+   <div id="surprise" style="display:none;">💌 Você é a razão do meu sorriso diário. EU Te amo infinito, meu amor Lun! você é com certeza o futuro pai dos meus filhos, eu te amo tanto que meu coração falta explodir de taaanto amor por vc 💕</div>
+
+  <script>
+    
+    /* ===== Corações flutuando ===== */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.querySelector("header").appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+
+    /* ===== Texto digitado ===== */
+    const text = "Desde que você entrou na minha vida, tudo ficou mais colorido e cheio de sentido. Você é meu apoio, meu riso e meu porto seguro. EUUU Te amo eternamente, meu amor, conte sempre comigo 💖";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+    typeWriter();
+
+    /* ===== Música ===== */
+    const music = document.getElementById("music");
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    /* ===== Mini-jogo ===== */
+    let score = 0;
+    const gameArea = document.getElementById("game-area");
+
+    function createGameHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("click-heart");
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * (gameArea.offsetWidth - 30) + "px";
+      heart.style.top = "-30px";
+
+      heart.addEventListener("click", () => {
+        score++;
+        document.getElementById("score").innerText = score;
+        heart.remove();
+      });
+
+      gameArea.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createGameHeart, 1000);
+
+    /* ===== Surpresa ===== */
+    function showSurprise() {
+      document.getElementById("surprise").style.display = "block";
+    }
+    // ===== Frase do dia =====
+const frases = [
+  "Você é meu sonho mais bonito 💖",
+  "Se eu pudesse escolher de novo, escolheria você mil vezes 💕",
+  "Meu lugar favorito é ao seu lado 🌹",
+  "Você é meu porto seguro ✨"
+];
+document.getElementById("loveQuote").innerText =
+  frases[Math.floor(Math.random() * frases.length)];
+// ===== Tema =====
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+  </script>
+<!-- HTML -->
+<h2>Clique nos corações até achar a mensagem!</h2>
+<div id="game"></div>
+<p id="message"></p>
+
+<!-- JS -->
+<script>
+const game = document.getElementById("game");
+for(let i=0;i<10;i++){
+  let btn=document.createElement("button");
+  btn.innerHTML="❤️";
+  btn.onclick=()=>check(i);
+  game.appendChild(btn);
+}
+const secret = Math.floor(Math.random()*10);
+function check(i){
+  if(i===secret){
+    document.getElementById("message").innerText="Você achou! Eu te amo! 💖";
+  }else{
+    alert("Não é aqui... tente de novo 😘");
+  }
+}
+</script>
+<!-- HTML -->
+<canvas id="snakeGame" width="300" height="300"></canvas>
+
+<!-- JS -->
+
+<section>
+  <h2>Árvore do Amor 🌳</h2>
+  <div id="tree">
+    <span class="leaf" onclick="revealLeaf(0)">❤️</span>
+    <span class="leaf" onclick="revealLeaf(1)">❤️</span>
+    <span class="leaf" onclick="revealLeaf(2)">❤️</span>
+  </div>
+  <p id="leafMessage"></p>
+</section>
+
+<style>
+#tree {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+.leaf {
+  font-size: 2em;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.leaf:hover {
+  transform: scale(1.3);
+}
+</style>
+
+<script>
+const leafMessages = [
+  "EUUU TE AMO",
+  "MEU AMOR, VC É MEU PRINCIPE😘",
+  "PRA SEMPRE JUNTOS"
+];
+function revealLeaf(i){
+  document.getElementById("leafMessage").innerText = leafMessages[i];
+}
+</script>
+
+<section>
+  <h2>Caixinha de Presente 🎁</h2>
+  <div id="giftBox" onclick="openGift()">🎁 Clique na caixinha</div>
+  <p id="giftMsg"></p>
+</section>
+
+<style>
+#giftBox {
+  font-size: 3em;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+#giftBox:hover { transform: scale(1.2); }
+</style>
+
+<script>
+function openGift(){
+  const gift = document.getElementById("giftBox");
+  gift.innerText="💖✨";
+  document.getElementById("giftMsg").innerText="Surpresa! Te amo infinitamente! 💕";
+}
+</script>
+<!-- HTML: <body> -->
+<canvas id="stars"></canvas>
+
+<!-- CSS: <style> -->
+<style>
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;background:transparent;}
+</style>
+
+<!-- JS: <script> -->
+<script>
+const canvasS=document.getElementById("stars");
+const ctxS=canvasS.getContext("2d");
+canvasS.width=window.innerWidth;
+canvasS.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<50;i++){stars.push({x:Math.random()*canvasS.width,y:Math.random()*canvasS.height,s:Math.random()*2+1,vy:Math.random()*2+1})}
+function drawStars(){
+  ctxS.clearRect(0,0,canvasS.width,canvasS.height);
+  for(let s of stars){
+    ctxS.fillStyle="white";ctxS.beginPath();
+    ctxS.arc(s.x,s.y,s.s,0,2*Math.PI);ctxS.fill();
+    s.y+=s.vy; if(s.y>canvasS.height){s.y=0;s.x=Math.random()*canvasS.width;}
+  }
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+</script>
+<section>
+  <h2>Forca do Amor ❤️</h2>
+  <p id="forcaWord"></p>
+  <input type="text" id="letter" maxlength="1" placeholder="Digite uma letra">
+  <button onclick="guessLetter()">Tentar</button>
+  <p id="forcaResult"></p>
+</section>
+
+<script>
+let word="AMOR";
+let guessed=[];
+function displayWord(){
+  document.getElementById("forcaWord").innerText = word.split('').map(l=>guessed.includes(l)?l:'_').join(' ');
+}
+displayWord();
+function guessLetter(){
+  const letter=document.getElementById("letter").value.toUpperCase();
+  if(letter && !guessed.includes(letter)) guessed.push(letter);
+  displayWord();
+  if(word.split('').every(l=>guessed.includes(l))){
+    document.getElementById("forcaResult").innerText="Parabéns! Você acertou! 💖";
+  }else{
+    document.getElementById("forcaResult").innerText="";
+  }
+  document.getElementById("letter").value="";
+}
+</script>
+<section>
+  <h2>Carta Surpresa ✉️</h2>
+  <div id="envelope" onclick="openLetter()" style="font-size:3em; cursor:pointer;">✉️</div>
+  <p id="letterMsg"></p>
+</section>
+
+<script>
+function openLetter(){
+  document.getElementById("envelope").innerText="📄";
+  document.getElementById("letterMsg").innerText="Eu te amo infinitamente meu amor, você é icrivel demais nenem, obrigada por tudo, vc merec muitos bjinhoos viuu 💕";
+}
+</script>
+ <script>
+const quotes = [
+  " EU Te amo mais que chocolate💘",
+  "Você é meu sonho favorito 🌙💖",
+  "Cada batida do meu coração sussurra o seu nome 💓",
+  "Com você, até o silêncio é poesia 🌸",
+  "Meu amor por você cresce a cada nascer do sol ☀️❤️"
+];
+
+function showLoveQuote() {
+  const quote = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById("loveQuote").textContent = quote;
+}
+
+// Mostra uma mensagem ao carregar a página
+window.onload = showLoveQuote;
+</script>
+<p id="loveQuote" style="font-style: italic; color: #ff4d6d;"></p>
+<script>
+document.body.addEventListener('click', (e) => {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = e.pageX + 'px';
+  heart.style.top = e.pageY + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1500);
+});
+</script>
+<button id="trickBtn">Fazer manobra 🛹</button>
+<p>Manobras realizadas: <span id="count">0</span></p>
+<script>
+let count = 0;
+const countDisplay = document.getElementById("count");
+const btn = document.getElementById("trickBtn");
+
+btn.addEventListener("click", () => {
+  count++;
+  countDisplay.textContent = count;
+});
+</script>
+<div id="skaterJump" style="position:absolute; bottom:0; left:200px; font-size:50px;">
+  🛹
+</div>
+<script>
+const skaterJump = document.getElementById("skaterJump");
+
+setInterval(() => {
+  skaterJump.style.transition = "bottom 0.3s";
+  skaterJump.style.bottom = "200px";
+  setTimeout(() => skaterJump.style.bottom = "0px", 300);
+}, 1000);
+</script>
+<h2 id="resizeText">MERECE UM BEIJO</h2>
+<button id="resizeBtn">Clique-me</button>
+<script>
+let size = 16;
+document.getElementById("resizeBtn").addEventListener("click", () => {
+  size = size===16 ? 32 : 16;
+  document.getElementById("resizeText").style.fontSize = size + "px";
+});
+</script>
+<button id="catBtn">🐱 Clique no gato!</button>
+<audio id="meow" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+<script>
+document.getElementById("catBtn").addEventListener("click", () => {
+  document.getElementById("meow").play();
+});
+</script>
+<h1 id="neon"> ACEITA SE CASAR COMIGO? </h1>
+<script>
+setInterval(() => {
+  const neon = document.getElementById("neon");
+  neon.style.color = neon.style.color === "pink" ? "cyan" : "pink";
+}, 500);
+</script>
+<script>
+document.addEventListener("mousemove", e => {
+  const light = document.getElementById("light");
+  light.style.left = e.pageX - 75 + "px";
+  light.style.top = e.pageY - 75 + "px";
+});
+</script>
+<canvas id="waves" width="600" height="300"></canvas>
+<script>
+const c=document.getElementById("waves"),ctx=c.getContext("2d");
+let t=0;
+function drawWaves(){
+  ctx.clearRect(0,0,600,300);
+  ctx.beginPath();
+  for(let x=0;x<600;x++){
+    ctx.lineTo(x,150+30*Math.sin((x+t)/20));
+  }
+  ctx.strokeStyle="deepskyblue"; ctx.stroke();
+  t++;
+  requestAnimationFrame(drawWaves);
+}
+drawWaves();
+</script>
+<h1 id="disperse">✨ COM VOCÊ ME SINTO MAIS SEGURA, MAIS FELIZ, COM VOCÊ SEI QUE TEREI MA LINDA FAMILIA, SEI QUE TEREI FILHOS QUE IRAM ADIMIRAR O PAI INCRIEL, FORTE , TRABALHADOR QUE VC VAI SER ✨</h1>
+<script>
+document.getElementById("disperse").addEventListener("click", ()=>{
+  const t=document.getElementById("disperse");
+  t.style.transition="1s"; t.style.opacity=0; t.style.transform="scale(2)";
+});
+</script>
+
+<footer>
+    Criado com amor por [Sua muié] 💕
+  </footer>
+  
+</body>
+</html>
